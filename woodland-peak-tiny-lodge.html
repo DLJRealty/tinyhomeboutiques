@@ -180,6 +180,6 @@ function thbSignup(email, source, consentEl, subject) {
   return Promise.all([store, notify]).then(function(a){ return a[0] || a[1]; });
 }
 function submitPopup(e){e.preventDefault();var email=document.getElementById('popupEmail').value;thbSignup(email, 'web_popup', document.getElementById('popupForm').parentNode, 'Website Popup Signup').then(function(ok){ if (!ok) { throw new Error('not accepted'); }document.getElementById('popupForm').style.display='none';document.getElementById('popupError').style.display='none';document.getElementById('popupSuccess').style.display='block';localStorage.setItem('thb_popup_seen','1');}).catch(function(){document.getElementById('popupError').style.display='block';});}
-setTimeout(showPopup,8000);var scrollTriggered=false;window.addEventListener('scroll',function(){if(!scrollTriggered&&window.scrollY>document.body.scrollHeight*0.3){scrollTriggered=true;showPopup();}});
+setTimeout(showPopup,30000);document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)showPopup();});
 </script>
 </html>

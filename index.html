@@ -1390,8 +1390,7 @@
 <!-- Sticky Mobile Booking Bar -->
 <div class="mobile-book-bar">
   <div class="mobile-price">
-    From
-    <strong>$149/night</strong>
+    <strong>Book Direct &amp; Save</strong>
   </div>
   <a class="btn-mobile-book" href="#book-direct">Book Now</a>
 </div>
@@ -1677,16 +1676,9 @@ function submitPopup(e) {
     document.getElementById('popupError').style.display = 'block';
   });
 }
-// Trigger after 8 seconds
-setTimeout(showPopup, 8000);
-// Also trigger on scroll (50% of page)
-var scrollTriggered = false;
-window.addEventListener('scroll', function() {
-  if (!scrollTriggered && window.scrollY > document.body.scrollHeight * 0.3) {
-    scrollTriggered = true;
-    showPopup();
-  }
-});
+// Trigger after 30 seconds (never over the booking widget)
+setTimeout(showPopup,30000);
+document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)showPopup();});
 </script>
 
 </body>
