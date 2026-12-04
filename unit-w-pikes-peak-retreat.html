@@ -162,6 +162,7 @@ function go(d){t.scrollTo({left:(idx()+d)*t.clientWidth,behavior:'smooth'})}
 p.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();go(-1)});n.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();go(1)});
 t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
 var r;t.addEventListener('scroll',function(){cancelAnimationFrame(r);r=requestAnimationFrame(upd)},{passive:true});window.addEventListener('resize',upd);upd();});})();</script>
+<script src="/thb-clicks.js" defer></script>
 </body>
 
 <!-- Email Capture Popup -->
