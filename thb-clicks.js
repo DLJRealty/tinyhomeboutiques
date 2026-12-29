@@ -1,4 +1,4 @@
-/* tinyhomeboutiques.com - GA4 CTA click events + ?r= tag passthrough. CTO 2026-12-04 (CEO order, Lenny DIRECT-STATUS).
+/* tinyhomeboutiques.com - GA4 CTA click events + ?r= tag passthrough. 2026-12-04.
    TRACKING ONLY: no visible change. Fires GA4 event "cta_click" {cta_type: book|search, cta_text, link_url, r_tag}.
    ?r=<tag> (e.g. r=wp-unitW) is kept for the tab (sessionStorage) and attached to every GA4 event on every page,
    and to same-site links at click time. LIMIT: Hospitable's widget loader forwards only utm_* params, so r does not

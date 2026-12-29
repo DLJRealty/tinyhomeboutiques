@@ -16,7 +16,7 @@
     var inbound = {};
     KEEP.forEach(function (k) { var v = q.get(k); if (v) inbound[k] = v; });
     // Click-ids are not forwarded by the loader; keep the CHANNEL as a utm pair when no utm_source came with them.
-    // INFERRED, NOT MEASURED (CEO 2026-09-11 00:01): a channel derived from a click-id is tagged utm_term=inferred-<clickid>
+    // INFERRED, NOT MEASURED: a channel derived from a click-id is tagged utm_term=inferred-<clickid>
     // so a later report can say "N measured, M inferred" instead of one blended number. A measured campaign never gets this tag.
     if (!inbound.utm_source) {
       var inferred = null;

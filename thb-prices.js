@@ -1,4 +1,4 @@
-/* thb-prices.js: live all-in price line on each unit page (Owner TG3516, 2026-12-01: "Make sure the prices are showing in our website").
+/* thb-prices.js: live all-in price line on each unit page.
    Reads the same public Hospitable widget API the booking widget uses (no login, CORS *). Shows the cheapest open
    2-night stay in the next 60 days as a fee-inclusive TOTAL (taxes + cleaning), never a bare nightly "from" price.
    Any failure = the line stays hidden; it never shows a stale or guessed number. */
