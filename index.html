@@ -1591,6 +1591,24 @@
     }
   })();
 
+  // ===== THE DATES PICKED HERE GO ALONG TO THE RESULTS PAGE ===== (2027-01-01: the button used to jump down to an empty booking box)
+  // Same address as the booking box itself opens. Without script, or with dates that can't be, the button leads to the booking box as before.
+  (function() {
+    var ci = document.getElementById('checkinDate'), co = document.getElementById('checkoutDate'), g = document.getElementById('guestCount');
+    var b = document.querySelector('.availability-widget .btn-check-avail');
+    if (!ci || !co || !g || !b) return;
+    function day(s, n) { var d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().split('T')[0]; }
+    function put() {
+      var ok = /^\d{4}-\d\d-\d\d$/.test(ci.value) && /^\d{4}-\d\d-\d\d$/.test(co.value) && co.value > ci.value;
+      b.setAttribute('href', ok ? '/search?checkin=' + ci.value + '&checkout=' + co.value + '&adults=' + (parseInt(g.value, 10) || 2) + '&children=0&infants=0&pets=0&location=all' : '#book-direct');
+    }
+    ci.addEventListener('change', function() {
+      if (ci.value) { co.min = day(ci.value, 1); if (co.value && co.value <= ci.value) co.value = day(ci.value, 2); }
+      put();
+    });
+    co.addEventListener('change', put); g.addEventListener('change', put); put();
+  })();
+
 })();
 </script>
 
