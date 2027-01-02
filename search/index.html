@@ -75,7 +75,7 @@
 
 <!-- Return Visitor Banner -->
 <div class="return-banner" id="returnBanner">
-  Welcome back! The properties you viewed are still available. <a href="#book-direct">Book direct</a>.
+  Welcome back! The properties you viewed are still available. <a href="/#book-direct">Book direct</a>.
   <button class="close-banner" onclick="document.getElementById('returnBanner').style.display='none';document.body.classList.remove('has-banner');">&times;</button>
 </div>
 
@@ -92,16 +92,16 @@
     <span class="brand-sub">Tiny Home Boutiques</span>
   </a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="#properties" onclick="closeMenu()">Properties</a></li>
-    <li><a href="#video-tours" onclick="closeMenu()">Video Tours</a></li>
-    <li><a href="#why-direct" onclick="closeMenu()">Book Direct</a></li>
-    <li><a href="#reviews" onclick="closeMenu()">Reviews</a></li>
-    <li><a href="#about" onclick="closeMenu()">About</a></li>
-    <li><a href="#area-guide" onclick="closeMenu()">Area Guide</a></li>
+    <li><a href="/#properties" onclick="closeMenu()">Properties</a></li>
+    <li><a href="/#video-tours" onclick="closeMenu()">Video Tours</a></li>
+    <li><a href="/#why-direct" onclick="closeMenu()">Book Direct</a></li>
+    <li><a href="/#reviews" onclick="closeMenu()">Reviews</a></li>
+    <li><a href="/#about" onclick="closeMenu()">About</a></li>
+    <li><a href="/#area-guide" onclick="closeMenu()">Area Guide</a></li>
     <li><a href="/blog.html" onclick="closeMenu()">Blog</a></li>
-    <li><a href="#faq" onclick="closeMenu()">FAQ</a></li>
+    <li><a href="/#faq" onclick="closeMenu()">FAQ</a></li>
     <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
-    <li><a class="btn-book-nav" onclick="closeMenu()" href="#book-direct">Book Now</a></li>
+    <li><a class="btn-book-nav" onclick="closeMenu()" href="/#book-direct">Book Now</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle" aria-label="Menu">
     <span></span><span></span><span></span>
@@ -157,10 +157,10 @@
     <div>
       <h3 class="footer-heading">Our Properties</h3>
       <ul class="footer-links">
-        <li><a href="#properties">Boutique TinyHome</a></li>
-        <li><a href="#properties">Boutique Retreat</a></li>
-        <li><a href="#properties">Pikes Peak BrightStar Boutique</a></li>
-        <li><a href="#properties">Heaven's Retreat</a></li>
+        <li><a href="/#properties">Boutique TinyHome</a></li>
+        <li><a href="/#properties">Boutique Retreat</a></li>
+        <li><a href="/#properties">Pikes Peak BrightStar Boutique</a></li>
+        <li><a href="/#properties">Heaven's Retreat</a></li>
       </ul>
     </div>
     <div>
@@ -179,9 +179,9 @@
     <div>
       <h3 class="footer-heading">Company</h3>
       <ul class="footer-links">
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#reviews">Guest Reviews</a></li>
-        <li><a href="#book-direct">Book Direct</a></li>
+        <li><a href="/#about">About Us</a></li>
+        <li><a href="/#reviews">Guest Reviews</a></li>
+        <li><a href="/#book-direct">Book Direct</a></li>
         <li><a href="https://instagram.com/dlj_properties" target="_blank" rel="noopener">@dlj_properties</a></li>
         <li><a href="mailto:DLJrealty@yahoo.com">DLJrealty@yahoo.com</a></li>
       </ul>
@@ -203,7 +203,7 @@
   <div class="mobile-price">
     <strong>Book Direct &amp; Save</strong>
   </div>
-  <a class="btn-mobile-book" href="#book-direct">Book Now</a>
+  <a class="btn-mobile-book" href="/#book-direct">Book Now</a>
 </div>
 
 <script>
@@ -315,11 +315,11 @@
   // ===== SMOOTH SCROLL =====
   document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
     anchor.addEventListener('click', function(e) {
-      var href = this.getAttribute('href');
-      if (href === '#') return;
-      e.preventDefault();
-      var target = document.querySelector(href);
+      var href = this.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href === '#') return;   // read at the moment of the tap: the button with the picked dates leads to another page (2027-01-02)
+      var target = document.getElementById(href.slice(1));
       if (target) {
+        e.preventDefault();
         var offset = nav.offsetHeight + 20;
         var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
         window.scrollTo({ top: top, behavior: 'smooth' });
